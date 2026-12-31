@@ -10,6 +10,11 @@
       <stop offset="50%" stop-color="#0284c7"/>
       <stop offset="100%" stop-color="#0d9488"/>
     </linearGradient>
+    <linearGradient id="shimmer-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
     <radialGradient id="glow-la" cx="85%" cy="22%" r="42%">
       <stop offset="0%" stop-color="#0284c7" stop-opacity="0.11"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
@@ -29,15 +34,22 @@
   <g clip-path="url(#card-light)">
     <rect x="0" y="0" width="1200" height="280" fill="url(#bg-light)"/>
     <rect x="0" y="0" width="1200" height="280" fill="url(#grid-light)"/>
-    <rect x="0" y="0" width="1200" height="280" fill="url(#glow-la)"/>
-    <rect x="0" y="0" width="1200" height="280" fill="url(#glow-lb)"/>
+    <rect x="0" y="0" width="1200" height="280" fill="url(#glow-la)">
+      <animate attributeName="opacity" values="0.75;1;0.75" dur="7s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="0" y="0" width="1200" height="280" fill="url(#glow-lb)">
+      <animate attributeName="opacity" values="1;0.65;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
 
-    <!-- Top accent bar -->
+    <!-- Animated top accent bar -->
     <rect x="0" y="0" width="1200" height="4" fill="url(#accent-light)"/>
+    <rect x="-260" y="0" width="260" height="4" fill="url(#shimmer-light)">
+      <animate attributeName="x" values="-260;1200" dur="4.5s" repeatCount="indefinite"/>
+    </rect>
 
-    <!-- Subtle decorative code lines on the right -->
+    <!-- Decorative code card on the right -->
     <g transform="translate(830, 62)">
-      <rect x="0" y="0" width="308" height="156" rx="10" fill="#ffffff" fill-opacity="0.92" stroke="#d0d7de" stroke-width="1"/>
+      <rect x="0" y="0" width="308" height="156" rx="10" fill="#ffffff" fill-opacity="0.94" stroke="#d0d7de" stroke-width="1"/>
       <circle cx="18" cy="18" r="4" fill="#ff5f56" opacity="0.85"/>
       <circle cx="32" cy="18" r="4" fill="#ffbd2e" opacity="0.85"/>
       <circle cx="46" cy="18" r="4" fill="#27c93f" opacity="0.85"/>
@@ -49,11 +61,18 @@
         <text x="36" y="129" fill="#0550ae">db:<tspan fill="#0a3069"> ["MySQL", "MongoDB"]</tspan></text>
         <text x="20" y="150" fill="#24292f">};</text>
       </g>
+      <rect x="42" y="138" width="7" height="14" rx="1" fill="#0969da">
+        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.49;0.5;1" dur="1.1s" repeatCount="indefinite"/>
+      </rect>
     </g>
 
-    <!-- Status pill -->
+    <!-- Status pill with subtle pulsing dot -->
     <g transform="translate(64, 56)">
       <rect x="0" y="0" width="236" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+      <circle cx="16" cy="14" r="4" fill="#1a7f37" opacity="0.4">
+        <animate attributeName="r" values="4;8;4" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.45;0;0.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
       <circle cx="16" cy="14" r="4" fill="#1a7f37"/>
       <text x="28" y="18.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#24292f" letter-spacing="0.2">Ho Chi Minh City · FPT Polytechnic</text>
     </g>
