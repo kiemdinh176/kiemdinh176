@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="4" viewBox="0 0 1200 4" role="presentation">
+  <defs>
+    <linearGradient id="div-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d0d7de" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#d0d7de" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#d0d7de" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beam-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0969da" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#0969da" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="1" width="1200" height="2" rx="1" fill="url(#div-light)"/>
+  <rect x="-240" y="1" width="240" height="2" rx="1" fill="url(#beam-light)">
+    <animate attributeName="x" values="-240;1200" dur="5s" repeatCount="indefinite"/>
+  </rect>
+</svg>
